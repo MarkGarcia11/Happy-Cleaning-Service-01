@@ -1,0 +1,97 @@
+@import "tailwindcss";
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/fraunces";
+
+@theme {
+  --font-display: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces Variable", Georgia, "Times New Roman", serif;
+
+  /* Brand palette derived from the existing Happy Cleaning Service website
+     (warm orange #F47C36, burnt orange #C25617, slate #455A64) elevated with
+     softer complementary tones. */
+  --color-brand-50: #fff5ed;
+  --color-brand-100: #ffe8d6;
+  --color-brand-200: #fecda9;
+  --color-brand-300: #fdb07c;
+  --color-brand-400: #fb934e;
+  --color-brand-500: #f47c36;
+  --color-brand-600: #e2661c;
+  --color-brand-700: #c25617;
+  --color-brand-800: #9c4514;
+  --color-brand-900: #7e3a13;
+
+  --color-ink-50: #f2f6f8;
+  --color-ink-100: #e2eaee;
+  --color-ink-200: #bfd0d8;
+  --color-ink-300: #8aa0ab;
+  --color-ink-400: #5f7885;
+  --color-ink-500: #455a64;
+  --color-ink-600: #37525d;
+  --color-ink-700: #294049;
+  --color-ink-800: #1e3038;
+  --color-ink-900: #16242c;
+  --color-ink-950: #0e181d;
+
+  --color-fresh-100: #e4f4eb;
+  --color-fresh-500: #2fa36b;
+  --color-fresh-600: #1f8a5d;
+  --color-fresh-700: #17704a;
+
+  --color-cream-50: #fdfaf6;
+  --color-cream-100: #f9f3eb;
+  --color-cream-200: #f1e6d8;
+  --color-cream-300: #e6d4bd;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-cream-50 text-ink-800 antialiased;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-brand-500);
+  color: #fff;
+}
+
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes shimmer-line {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-float-soft {
+  animation: float-soft 6s ease-in-out infinite;
+}
+
+.text-gradient-brand {
+  background: linear-gradient(100deg, var(--color-brand-600), var(--color-brand-400));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Elegant scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--color-cream-100); }
+::-webkit-scrollbar-thumb { background: var(--color-ink-200); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-ink-300); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
